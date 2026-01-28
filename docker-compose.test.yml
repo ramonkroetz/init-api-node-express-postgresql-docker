@@ -1,0 +1,14 @@
+services:
+  database_test:
+    image: postgres:16.0-alpine3.18
+    container_name: 'postgres-test'
+    env_file:
+      - ./.env.test
+    ports:
+      - "5433:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  postgres_test_data:
+    driver: local
